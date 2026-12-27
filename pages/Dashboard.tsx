@@ -1,12 +1,13 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { User, Ticker, View, DashboardProps } from '../types';
-import { Eye, CheckCircle, Clock, ArrowRight, ArrowDown, ArrowUp, RefreshCcw, Wallet } from 'lucide-react';
+import { Eye, EyeOff, CheckCircle, Clock, ArrowRight, ArrowDown, ArrowUp, RefreshCcw, Wallet } from 'lucide-react';
 import CryptoIcon from '../components/CryptoIcon';
 
 const Dashboard: React.FC<DashboardProps> = ({ user, tickers, onSelectTicker, setView, onWithdraw, onDeposit }) => {
-  const btcTicker = tickers.find(t => t.symbol === 'BTC');
-  const btcPrice = btcTicker ? btcTicker.price : 64000;
+  const [showBalance, setShowBalance] = useState(true);
+  const ethTicker = tickers.find(t => t.symbol === 'ETH');
+  const ethPrice = ethTicker ? ethTicker.price : 14821.43 / 9.273251;
 
   // Calculate estimated total
   const totalUsd = Object.entries(user.balance).reduce((acc, [symbol, val]) => {
@@ -16,7 +17,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, tickers, onSelectTicker, se
      return acc + (amount * (t ? t.price : 0));
   }, 0);
 
-  const totalBtc = totalUsd / btcPrice;
+  const totalEth = totalUsd / ethPrice;
 
   return (
     <div className="max-w-6xl mx-auto space-y-6 p-8 animate-fade-in">
@@ -43,7 +44,15 @@ const Dashboard: React.FC<DashboardProps> = ({ user, tickers, onSelectTicker, se
           <div className="lg:col-span-2 bg-binance-card p-6 rounded-lg border border-binance-line">
               <div className="flex justify-between items-start mb-4">
                   <h3 className="text-binance-textMain font-medium flex items-center gap-2">
-                    Estimated Balance <Eye size={16} className="text-binance-textSub cursor-pointer hover:text-white"/>
+                    Estimated Balance
+                    <button
+                      type="button"
+                      onClick={() => setShowBalance(!showBalance)}
+                      aria-label={showBalance ? 'Hide balance' : 'Show balance'}
+                      className="text-binance-textSub hover:text-white cursor-pointer"
+                    >
+                      {showBalance ? <Eye size={16} /> : <EyeOff size={16} />}
+                    </button>
                   </h3>
                   <div className="space-x-2">
                       <button onClick={onDeposit} className="bg-binance-line hover:bg-binance-line/80 px-4 py-1.5 rounded text-sm text-white transition">Deposit</button>
@@ -51,11 +60,13 @@ const Dashboard: React.FC<DashboardProps> = ({ user, tickers, onSelectTicker, se
                       <button onClick={onWithdraw} className="bg-binance-line hover:bg-binance-line/80 px-4 py-1.5 rounded text-sm text-white transition">Transfer</button>
                   </div>
               </div>
-              <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-bold text-white">{totalBtc.toFixed(8)}</span>
-                  <span className="text-binance-textSub">BTC</span>
+              <div className="flex items-baseline gap-2 tabular-nums">
+                  <span className="text-3xl font-bold text-white">{showBalance ? totalEth.toFixed(6) : '******'}</span>
+                  <span className="text-binance-textSub">ETH</span>
               </div>
-              <div className="text-binance-textSub text-sm mt-1">≈ ${totalUsd.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</div>
+              <div className="text-binance-textSub text-sm mt-1 tabular-nums">
+                ≈ ${showBalance ? totalUsd.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '******'}
+              </div>
               <div className="text-binance-textSub text-xs mt-2">Today's PnL <span className="text-binance-green">+ $12.45 (0.02%)</span></div>
           </div>
 

@@ -54,8 +54,8 @@ const Wallet: React.FC<WalletProps> = ({ user, tickers }) => {
                        {showBalance ? totalBalance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '******'} 
                        <span className="text-sm font-normal text-gray-400">USDT</span>
                     </div>
-                    <div className="text-sm text-gray-500 mt-1">
-                        ≈ {showBalance ? (totalBalance / (tickers.find(t => t.symbol === 'BTC')?.price || 1)).toFixed(8) : '******'} BTC
+                    <div className="text-sm text-gray-500 mt-1 tabular-nums">
+                        ≈ {showBalance ? (totalBalance / (tickers.find(t => t.symbol === 'ETH')?.price || 1)).toFixed(6) : '******'} ETH
                     </div>
                  </div>
                  <div className="flex gap-2">
