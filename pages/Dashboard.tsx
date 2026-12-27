@@ -59,30 +59,26 @@ const Dashboard: React.FC<DashboardProps> = ({ user, tickers, onSelectTicker, se
               <div className="text-binance-textSub text-xs mt-2">Today's PnL <span className="text-binance-green">+ $12.45 (0.02%)</span></div>
           </div>
 
-          {/* Recent Transactions Mock */}
+          {/* Recent Transactions */}
           <div className="lg:col-span-1 bg-binance-card p-6 rounded-lg border border-binance-line flex flex-col">
               <h3 className="text-white font-medium mb-4">Recent Transactions</h3>
               <div className="flex-1 space-y-4 overflow-y-auto max-h-40 pr-2">
-                  <div className="flex justify-between items-center text-sm cursor-pointer hover:bg-binance-line/20 p-1 rounded">
-                      <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded bg-binance-line flex items-center justify-center text-binance-green"><ArrowDown size={14}/></div>
-                          <div><div className="text-white">Deposit USDT</div><div className="text-xs text-binance-textSub">1h ago</div></div>
+                  <div
+                    onClick={() => setView(View.FIAT_AND_SPOT)}
+                    className="flex justify-between items-center text-sm cursor-pointer hover:bg-binance-line/20 p-1.5 rounded transition-colors"
+                  >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                          <CryptoIcon symbol="ETH" size="sm" />
+                          <div className="min-w-0">
+                              <div className="text-white font-medium">ETH Transfer</div>
+                              <div className="text-xs text-binance-textSub font-mono truncate">0xCe49dCCf...5e0915843</div>
+                              <div className="text-xs text-binance-textSub">3 mins ago · 4:45 AM PHT</div>
+                          </div>
                       </div>
-                      <div className="text-right"><div className="text-binance-green">+500.00</div><div className="text-xs text-binance-textSub">Completed</div></div>
-                  </div>
-                  <div className="flex justify-between items-center text-sm cursor-pointer hover:bg-binance-line/20 p-1 rounded">
-                      <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded bg-binance-line flex items-center justify-center text-white"><ArrowUp size={14}/></div>
-                          <div><div className="text-white">Withdraw XMR</div><div className="text-xs text-binance-textSub">3h ago</div></div>
+                      <div className="text-right tabular-nums shrink-0 ml-2">
+                          <div className="text-white font-medium">9.273251 ETH</div>
+                          <div className="text-xs text-binance-textSub">($14,821.43)</div>
                       </div>
-                      <div className="text-right"><div className="text-white">-2.50</div><div className="text-xs text-binance-textSub">Completed</div></div>
-                  </div>
-                  <div className="flex justify-between items-center text-sm cursor-pointer hover:bg-binance-line/20 p-1 rounded">
-                      <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded bg-binance-line flex items-center justify-center text-binance-primary"><RefreshCcw size={14}/></div>
-                          <div><div className="text-white">Buy BTC</div><div className="text-xs text-binance-textSub">6h ago</div></div>
-                      </div>
-                      <div className="text-right"><div className="text-white">+0.0045</div><div className="text-xs text-binance-textSub">Spot Trade</div></div>
                   </div>
               </div>
           </div>

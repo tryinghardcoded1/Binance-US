@@ -2,6 +2,7 @@
 import React from 'react';
 import { Ticker } from '../types';
 import { ArrowRight, MessageSquare, ChevronDown, QrCode } from 'lucide-react';
+import { PWAInstallButton } from '../components/PWAInstallButton';
 
 interface HomeProps {
   onLogin: () => void;
@@ -38,6 +39,7 @@ const Home: React.FC<HomeProps> = ({ onLogin, onRegister, tickers }) => {
         </div>
 
         <div className="flex items-center gap-4">
+            <PWAInstallButton variant="subtle" />
             <button 
                 onClick={onLogin}
                 className="text-sm font-medium hover:text-binance-primaryHover transition-colors"

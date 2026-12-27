@@ -146,17 +146,10 @@ const Wallet: React.FC<WalletProps> = ({ user, tickers }) => {
                   </thead>
                   <tbody>
                      <tr className="border-b border-binance-gray/10 hover:bg-binance-cardbg/50">
-                        <td className="px-6 py-4">2023-10-24 14:20</td>
-                        <td className="px-6 py-4 text-binance-green">Deposit</td>
-                        <td className="px-6 py-4">USDT</td>
-                        <td className="px-6 py-4">1,000.00</td>
-                        <td className="px-6 py-4 text-binance-green">Completed</td>
-                     </tr>
-                     <tr className="border-b border-binance-gray/10 hover:bg-binance-cardbg/50">
-                        <td className="px-6 py-4">2023-10-23 09:15</td>
-                        <td className="px-6 py-4 text-binance-red">Buy BTC</td>
-                        <td className="px-6 py-4">BTC</td>
-                        <td className="px-6 py-4">0.0245</td>
+                        <td className="px-6 py-4">3 mins ago · 4:45 AM PHT</td>
+                        <td className="px-6 py-4 text-white">ETH Transfer (0xCe49dCCf...5e0915843)</td>
+                        <td className="px-6 py-4">ETH</td>
+                        <td className="px-6 py-4 tabular-nums">9.273251 ($14,821.43)</td>
                         <td className="px-6 py-4 text-binance-green">Completed</td>
                      </tr>
                   </tbody>

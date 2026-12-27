@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { ShieldAlert, X, Smartphone, QrCode, User as UserIcon } from 'lucide-react';
+import { PWAInstallButton } from '../components/PWAInstallButton';
 
 interface LoginProps {
   onLogin: (username: string) => void;
@@ -40,11 +41,14 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
       <div className="flex-1 flex flex-col items-center justify-center w-full max-w-[480px] px-4 pt-10">
         
         {/* Logo */}
-        <div className="mb-8 flex items-center gap-2">
-            <svg className="w-6 h-6 text-[#FCD535]" viewBox="0 0 32 32" fill="currentColor">
-                <path d="M16 0L9.8 6.2L16 12.4L22.2 6.2L16 0ZM6.2 9.8L0 16L6.2 22.2L12.4 16L6.2 9.8ZM16 19.6L9.8 25.8L16 32L22.2 25.8L16 19.6ZM25.8 9.8L19.6 16L25.8 22.2L32 16L25.8 9.8ZM16 7.4L18.8 10.2L16 13L13.2 10.2L16 7.4Z"/>
-            </svg>
-            <span className="text-2xl font-bold text-[#FCD535] tracking-tight">BINANCE</span>
+        <div className="mb-8 flex items-center justify-between w-full">
+            <div className="flex items-center gap-2">
+                <svg className="w-6 h-6 text-[#FCD535]" viewBox="0 0 32 32" fill="currentColor">
+                    <path d="M16 0L9.8 6.2L16 12.4L22.2 6.2L16 0ZM6.2 9.8L0 16L6.2 22.2L12.4 16L6.2 9.8ZM16 19.6L9.8 25.8L16 32L22.2 25.8L16 19.6ZM25.8 9.8L19.6 16L25.8 22.2L32 16L25.8 9.8ZM16 7.4L18.8 10.2L16 13L13.2 10.2L16 7.4Z"/>
+                </svg>
+                <span className="text-2xl font-bold text-[#FCD535] tracking-tight">BINANCE</span>
+            </div>
+            <PWAInstallButton variant="header" />
         </div>
 
         {/* Login Card */}

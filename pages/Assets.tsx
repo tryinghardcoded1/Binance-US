@@ -70,67 +70,25 @@ const Assets: React.FC<AssetsProps> = ({
     setTimeout(() => setCopiedAddress(false), 1800);
   };
 
-  // Transaction History
+  // Single Recent Transaction matching user request
   const transactionHistory = [
     {
       id: 'tx-eth-1',
+      title: 'ETH Transfer',
       type: 'Transfer',
       asset: 'ETH',
-      amount: 5.597449,
-      value: 16954.75,
+      amount: 9.273251,
+      value: 14821.43,
       status: 'Completed',
-      date: '1 hour ago',
+      date: '3 mins ago · 4:45 AM Philippine Time',
+      shortDate: '3 mins ago · 4:45 AM PHT',
       to: '0x57448f2f160d7ae654aedd3c0d61e7eb7c06c9c2',
       fullTo: '0x57448f2f160d7ae654aedd3c0d61e7eb7c06c9c2',
-      from: '0x978e75381d64fb18af7112e42fa76a211a773456',
+      from: '0xCe49dCCf7de3f732e12737f734231f75e0915843',
+      shortFrom: '0xCe49dCCf...5e0915843',
       txHash: '0x9676a265c690807c9b520b8061e99726da42aea94987b9c038eab585eec992b5',
       fee: '$0.32',
-      chain: 'eth',
-    },
-    {
-      id: 'tx-btc-1',
-      type: 'Deposit',
-      asset: 'BTC',
-      amount: 0.15,
-      value: 10120.5,
-      status: 'Completed',
-      date: 'Nov 26, 2025 10:23AM',
-      to: 'bc1qxy2kgdy...9j45q',
-      fullTo: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjh9j45q',
-      from: 'bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq',
-      txHash: 'a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d',
-      fee: '0.00005 BTC',
-      chain: 'Bitcoin',
-    },
-    {
-      id: 'tx-usdt-1',
-      type: 'Transfer',
-      asset: 'USDT',
-      amount: 5000.0,
-      value: 5000.0,
-      status: 'Completed',
-      date: 'Nov 26, 2025 03:45PM',
-      to: 'TN3W4H6rKD...JkL5',
-      fullTo: 'TN3W4H6rKDeM8c7h5F4k9L3m2n1j23JkL5',
-      from: 'TUQEzVoS59dLzsLqT2cEXDHNFU4v3ojmiD',
-      txHash: '7f9c2d3e4b5a6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1',
-      fee: '13.5 TRX',
-      chain: 'TRX',
-    },
-    {
-      id: 'tx-bnb-1',
-      type: 'Withdraw',
-      asset: 'BNB',
-      amount: 2.5,
-      value: 1487.5,
-      status: 'Completed',
-      date: 'Nov 26, 2025 08:12PM',
-      to: '0x321a987...Cba1',
-      fullTo: '0x321a987b654c321d098e765f4321a987b654Cba1',
-      from: '0x78a123b456c789d0123e456f7890a123b456Gr4P',
-      txHash: '0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef12345678',
-      fee: '0.0005 BNB',
-      chain: 'BSC',
+      chain: 'ETH',
     },
   ];
 
@@ -638,27 +596,28 @@ const Assets: React.FC<AssetsProps> = ({
                   <div
                     key={tx.id}
                     onClick={() => handleTransactionClick(tx)}
-                    className="flex justify-between items-center cursor-pointer hover:bg-[#1E2329] p-2 -mx-2 rounded-lg transition-colors"
+                    className="flex justify-between items-center cursor-pointer hover:bg-[#1E2329] p-2.5 -mx-2 rounded-lg transition-colors"
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
                       <CryptoIcon symbol={tx.asset} size="sm" />
-                      <div>
-                        <div className="text-sm text-[#EAECEF] font-medium">
-                          {tx.type} {tx.asset}
+                      <div className="min-w-0">
+                        <div className="text-sm text-[#EAECEF] font-medium flex items-center gap-1.5">
+                          <span>{tx.title || `${tx.asset} ${tx.type}`}</span>
+                          <span className="text-[11px] text-[#848E9C]">· {tx.type}</span>
+                        </div>
+                        <div className="text-[11px] text-[#848E9C] font-mono truncate">
+                          {tx.shortFrom || tx.from}
                         </div>
                         <div className="text-[11px] text-[#848E9C]">{tx.date}</div>
                       </div>
                     </div>
-                    <div className="text-right tabular-nums">
-                      <div
-                        className={`text-sm font-semibold ${
-                          tx.type === 'Deposit' ? 'text-[#0ECB81]' : 'text-[#EAECEF]'
-                        }`}
-                      >
-                        {tx.type === 'Deposit' ? '+' : '-'}
-                        {Number(tx.amount).toFixed(4)}
+                    <div className="text-right tabular-nums shrink-0 ml-2">
+                      <div className="text-sm font-semibold text-[#EAECEF]">
+                        {Number(tx.amount).toFixed(6)} {tx.asset}
                       </div>
-                      <div className="text-[11px] text-[#0ECB81]">{tx.status}</div>
+                      <div className="text-[11px] text-[#848E9C]">
+                        (${tx.value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})
+                      </div>
                     </div>
                   </div>
                 ))
@@ -739,7 +698,7 @@ const Assets: React.FC<AssetsProps> = ({
           <div className="bg-[#1E2329] border border-[#2B3139] w-full max-w-md rounded-xl shadow-2xl overflow-hidden">
             <div className="p-4 border-b border-[#2B3139] flex justify-between items-center bg-[#181A20]">
               <h3 className="font-bold text-white text-lg">
-                {selectedTransaction.type} Details
+                {selectedTransaction.title || `${selectedTransaction.asset} ${selectedTransaction.type}`}
               </h3>
               <button
                 type="button"
@@ -752,16 +711,13 @@ const Assets: React.FC<AssetsProps> = ({
             <div className="p-6 space-y-6">
               <div className="text-center">
                 <div className="text-3xl font-bold text-white mb-1 tabular-nums">
-                  {Number(selectedTransaction.amount) > 0 ? '+' : ''}
-                  {Number(selectedTransaction.amount)
-                    .toFixed(6)
-                    .replace(/\.?0+$/, '')}{' '}
-                  {selectedTransaction.asset}
+                  {Number(selectedTransaction.amount).toFixed(6)} {selectedTransaction.asset}
                 </div>
                 <div className="text-sm text-[#848E9C] tabular-nums">
                   ($
-                  {selectedTransaction.value.toLocaleString(undefined, {
+                  {selectedTransaction.value.toLocaleString('en-US', {
                     minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
                   })}
                   )
                 </div>
@@ -771,7 +727,7 @@ const Assets: React.FC<AssetsProps> = ({
                 <div className="grid grid-cols-3 gap-2">
                   <div className="text-[#848E9C]">Chain</div>
                   <div className="col-span-2 text-white font-medium text-right uppercase">
-                    {selectedTransaction.chain || selectedTransaction.network || 'ETH'}
+                    {selectedTransaction.chain || 'ETH'}
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
@@ -788,14 +744,16 @@ const Assets: React.FC<AssetsProps> = ({
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   <div className="text-[#848E9C]">Asset</div>
-                  <div className="col-span-2 text-white text-right">Token</div>
+                  <div className="col-span-2 text-white text-right">{selectedTransaction.asset}</div>
                 </div>
               </div>
 
               <div className="space-y-4 text-sm">
                 {selectedTransaction.from && (
                   <div>
-                    <div className="text-[#848E9C] mb-1">From</div>
+                    <div className="text-[#848E9C] mb-1">
+                      From ({selectedTransaction.shortFrom || selectedTransaction.from})
+                    </div>
                     <div className="bg-[#181A20] p-3 rounded font-mono text-xs text-white break-all">
                       {selectedTransaction.from}
                     </div>

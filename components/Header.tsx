@@ -2,6 +2,7 @@
 import React from 'react';
 import { View, User } from '../types';
 import { Search, Bell, Download, Moon, Globe, LogOut } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderProps {
   user: User;
@@ -37,6 +38,8 @@ const Header: React.FC<HeaderProps> = ({ user, setView, onLogout }) => {
       <div className="flex items-center space-x-5 text-binance-textSub">
         <div className="hover:text-binance-primary cursor-pointer"><Search size={20} /></div>
         
+        <PWAInstallButton variant="header" />
+
         <button 
             onClick={() => setView(View.DEPOSIT)}
             className="hidden sm:flex items-center gap-2 bg-binance-primary hover:bg-binance-primaryHover text-binance-bg font-medium px-4 py-1.5 rounded text-sm transition-colors"
